@@ -15,10 +15,12 @@ from typing import Optional, Set
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("packager")
 
-# Cấu hình danh sách MSSV của nhóm thực hiện
+# Cấu hình mã đề tài và danh sách MSSV của nhóm thực hiện (MSV1 = Nhóm trưởng)
+TOPIC_CODE = "NQ01"
 TEAM_MSSV = ["24120068", "24120414"]
-ZIP_NAME = "_".join(TEAM_MSSV) + ".zip"
-REPORT_PDF_NAME = "_".join(TEAM_MSSV) + "_report.pdf"
+SUBMISSION_STEM = "_".join([TOPIC_CODE] + TEAM_MSSV)
+ZIP_NAME = SUBMISSION_STEM + ".zip"
+REPORT_PDF_NAME = SUBMISSION_STEM + "_report.pdf"
 
 ALREADY_COMPRESSED_EXTS = {".jpg", ".jpeg", ".png", ".pdf", ".xlsx", ".zip", ".gz"}
 
@@ -124,8 +126,8 @@ def package_submission(
     report_pdf_path: Optional[str] = None,
 ) -> str:
     """
-    Tạo file submission nộp bài chuẩn theo đúng định dạng Quy định v2.6:
-    24120068_24120414.zip
+    Tạo file submission nộp bài chuẩn theo đúng định dạng thông báo Giữa kỳ & Quy định v2.6:
+    NQ01_24120068_24120414.zip
     """
     os.makedirs(output_zip_dir, exist_ok=True)
     final_zip_path = os.path.join(output_zip_dir, ZIP_NAME)

@@ -1,9 +1,11 @@
 # HƯỚNG DẪN VẬN HÀNH TOÀN BỘ QUY TRÌNH (USER GUIDE)
-**Dự án:** Xây dựng Ngữ liệu Song ngữ Hán Nôm – Quốc ngữ Tự động  
+**Dự án:** Xây dựng Ngữ liệu Song ngữ Hán Nôm – Quốc ngữ Tự động (Mã đề tài: `NQ01`)  
+**Môn học:** Nhập môn Xử lý Ngôn ngữ Tự nhiên - CQ2024/25  
+**Giảng viên:** PGS. TS. Đinh Điền, ThS. Nguyễn Thành Giang, ThS. Lê Đức Khoan, TS. Nguyễn Hồng Bửu Long, ThS. Lương An Vinh  
 **Quy chuẩn áp dụng:** Quy_định_đồ_án_v2.6.pdf  
 **Nhóm thực hiện:**
-- Nguyễn Phúc Khang (Phuc-Khang Nguyen — MSSV: 24120068, `24120068@student.hcmus.edu.vn`)
-- Võ Quang Phúc (Quang-Phuc Vo — MSSV: 24120414, `24120414@student.hcmus.edu.vn`)
+- Nguyễn Phúc Khang (Phuc-Khang Nguyen — Nhóm trưởng — MSSV: 24120068, `24120068@student.hcmus.edu.vn`)
+- Võ Quang Phúc (Quang-Phuc Vo — Thành viên — MSSV: 24120414, `24120414@student.hcmus.edu.vn`)
 
 ---
 
@@ -167,11 +169,11 @@ python3 scripts/run_pipeline.py \
     --stage package
 ```
 *Kết quả:*
-- Tạo gói nộp bài chuẩn tại `output/24120068_24120414.zip` bao gồm:
+- Tạo gói nộp bài chuẩn tại `output/NQ01_24120068_24120414.zip` bao gồm:
   - Thư mục dữ liệu sách `<Tên sách>/` với đầy đủ `ch/`, `vi/`, `blank/`, `.pdf`, `_updated.pdf`, `_image_map.json`, `_placeholder_map.json` (nếu có `〓`), `.csv`, `.xlsx`.
   - `source.zip` chứa toàn bộ mã nguồn sạch cùng `requirements.txt` đã pinned.
   - `extras.zip` chứa bảng ánh xạ PUA/IDS, bảng âm Nôm Công giáo và báo cáo trung gian.
-  - Báo cáo kỹ thuật PDF `24120068_24120414_report.pdf`.
+  - Báo cáo kỹ thuật PDF `NQ01_24120068_24120414_report.pdf` (và bản đầy đủ lưu trữ tại `docs/report_full/`).
 
 ---
 

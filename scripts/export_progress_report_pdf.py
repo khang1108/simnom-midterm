@@ -48,8 +48,8 @@ HEADER_TEX = r"""
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{MutedGray}Báo cáo Tiến độ Đồ án NLP}
-\fancyhead[R]{\footnotesize\sffamily\color{MutedGray}Cập nhật 20/11/2026}
+\fancyhead[L]{\footnotesize\sffamily\color{MutedGray}Báo cáo Tiến độ Đồ án NLP — CQ2024/25}
+\fancyhead[R]{\footnotesize\sffamily\color{MutedGray}Cập nhật 29/11/2026}
 \fancyfoot[C]{\footnotesize\sffamily\color{MutedGray}Trang \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}

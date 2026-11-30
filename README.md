@@ -4,9 +4,18 @@ Dự án đồ án môn học Xử lý Ngôn ngữ Tự nhiên (Natural Language
 
 ---
 
-## 👥 Thông Tin Nhóm Thực Hiện
-- **24120068** - Nguyễn Phúc Khang (Phuc-Khang Nguyen) - `24120068@student.hcmus.edu.vn`
-- **24120414** - Võ Quang Phúc (Quang-Phuc Vo) - `24120414@student.hcmus.edu.vn`
+## 👥 Thông Tin Môn Học & Nhóm Thực Hiện
+- **Môn học:** Nhập môn Xử lý Ngôn ngữ Tự nhiên - CQ2024/25
+- **Mã đề tài:** `NQ01`
+- **Giảng viên:**
+  - PGS. TS. Đinh Điền
+  - ThS. Nguyễn Thành Giang
+  - ThS. Lê Đức Khoan
+  - TS. Nguyễn Hồng Bửu Long
+  - ThS. Lương An Vinh
+- **Thành viên:**
+  - **24120068** - Nguyễn Phúc Khang (Phuc-Khang Nguyen, Nhóm trưởng) - `24120068@student.hcmus.edu.vn`
+  - **24120414** - Võ Quang Phúc (Quang-Phuc Vo) - `24120414@student.hcmus.edu.vn`
 
 ---
 
@@ -27,7 +36,7 @@ Hệ thống được thiết kế theo **Quy định đồ án v2.6** với m�
    - `<Tên sách>.xlsx`: Định dạng RichText đa màu trong từng ô tính (Đen = Khớp, Đỏ = `error`, Vàng = `warn`).
    - Tự động đánh giá độ tương đồng theo công thức chuẩn:
      $$\text{Độ tương đồng (\%)} = \left(1 - \frac{\text{unmatched\_chars (red)}}{\text{total\_nom\_chars}}\right) \times 100 \ge 95\%$$
-7. **Đóng gói tự động:** Tự động xác thực toàn vẹn dữ liệu (bao gồm `_placeholder_map.json` theo v2.6) và đóng gói nộp bài thành file `24120068_24120414.zip`.
+7. **Đóng gói tự động:** Tự động xác thực toàn vẹn dữ liệu (bao gồm `_placeholder_map.json` theo v2.6) và đóng gói nộp bài thành file `NQ01_24120068_24120414.zip`.
 
 ---
 
