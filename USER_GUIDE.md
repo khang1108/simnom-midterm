@@ -107,6 +107,7 @@ python scripts/run_official_align.py --book-dir "$B" --out-dir "$B"
 ```
 - `prepare_books.py`: cắt ảnh theo `configs/books_structure.json`, xoay các trang scan ngược (`rotate_180`), ghép lại các trang Nôm đặt sai chỗ (`pair_segments`), chép PDF gốc thành `<Tên sách>.pdf` và ghép `<Tên sách>_updated.pdf` từ ảnh đã nộp, tạo `_image_map.json`.
 - `src.ocr.runner`: OCR `ch/` (Kim Hán Nôm), `vi/`, `intro/`, `ref/`, `toc/` (Qwen3-VL), đổi ký tự riêng PUA của Kim sang Unicode chuẩn theo `configs/pua_to_unicode.csv` (Unihan `kIRG_VSource` hoặc đối chiếu IDS; chữ chưa có trong Unicode ghi `〓`), sửa chữ Kim nhận nhầm hình theo `configs/kim_glyph_fix.csv`, rồi chạy ROVER.
+- Cuối `src.ocr.runner` áp `configs/manual_fixes.csv` (cột `book,folder,image,line,pos,old,new,note`): các chỗ đã rà soát bằng mắt, gồm lỗi chính tả Quốc ngữ (dấu, d/đ, rác OCR) và chữ Nôm Kim nhận nhầm hình (so với cùng chữ in rõ ở trang khác). Chạy lại an toàn (chỗ đã sửa thì bỏ qua). Áp riêng cho Label đã có: `python scripts/apply_manual_fixes.py`. Âm đọc Nôm Công giáo mà từ điển thiếu nằm trong `configs/catholic_nom_readings.csv`.
 - `run_official_align.py`: dóng hàng, tính `text_diff`, xuất `.csv`, `.xlsx`, `_placeholder_map.json` (khi có `〓`, tự kiểm 7 điều kiện của Quy định v2.6), chạy `check`, `check-diff --final`, `score`. File trung gian `_pairs.csv`, `_align_report.json` ghi vào `data/processed/_extras/<Tên sách>/` (đưa vào `extras.zip`).
 - Mọi kết quả OCR được cache trong `data/ocr_cache.db`; chạy lại không gọi lại API hay mô hình.
 

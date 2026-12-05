@@ -155,6 +155,16 @@ def run_ocr_pipeline(
     if not dry_run and engine.openai_key and vi_dir.exists() and ch_dir.exists():
         reconcile_vi_with_nom(book_dir, engine)
 
+    # Sửa thủ công đã rà soát (chính tả Quốc ngữ, chữ Nôm Kim nhận nhầm hình) - configs/manual_fixes.csv
+    from scripts.apply_manual_fixes import FIXES, apply_fixes
+    if not dry_run and FIXES.exists():
+        n = "2" if "(Tập 2)" in book_dir.name else "1"
+        rows = [r for r in csv.DictReader(open(FIXES, encoding="utf-8")) if r["book"] == n]
+        done, skipped, errors = apply_fixes(book_dir, rows)
+        print(f"  [manual_fixes] sửa {done}, đã có sẵn {skipped}, lỗi {len(errors)}")
+        for e in errors:
+            print("   ", e)
+
 def main():
     parser = argparse.ArgumentParser(description="Unified OCR Runner for Sino-Nom Dataset Pipeline.")
     parser.add_argument("--book-dir", type=str, required=True, help="Path to book directory (containing ch/ and vi/)")
