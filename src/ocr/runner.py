@@ -2,6 +2,7 @@ import argparse
 import difflib
 import re
 import csv
+import json
 import sys
 from pathlib import Path
 from tqdm import tqdm
@@ -154,6 +155,22 @@ def run_ocr_pipeline(
 
     if not dry_run and engine.openai_key and vi_dir.exists() and ch_dir.exists():
         reconcile_vi_with_nom(book_dir, engine)
+
+    # Sửa thủ công đã rà soát (chính tả Quốc ngữ, chữ Nôm Kim nhận nhầm hình) - configs/manual_fixes.csv
+    from scripts.apply_manual_fixes import BOX_EDITS, FIXES, apply_fixes
+    if not dry_run and FIXES.exists():
+        n = "2" if "(Tập 2)" in book_dir.name else "1"
+        rows = [r for r in csv.DictReader(open(FIXES, encoding="utf-8")) if r["book"] == n]
+        edits = [e for e in json.loads(BOX_EDITS.read_text(encoding="utf-8")) if str(e["book"]) == n] if BOX_EDITS.exists() else []
+        done, skipped, errors = apply_fixes(book_dir, rows, edits)
+        print(f"  [manual_fixes] sửa {done}, đã có sẵn {skipped}, lỗi {len(errors)}")
+        for e in errors:
+            print("   ", e)
+
+    # Khớp hộp theo nét mực: bỏ phần dư, nới chiều rộng để không mất chữ (scripts/fit_boxes.py)
+    if not dry_run:
+        from scripts.fit_boxes import fit_book
+        print(f"  [fit_boxes] {fit_book(book_dir)}")
 
 def main():
     parser = argparse.ArgumentParser(description="Unified OCR Runner for Sino-Nom Dataset Pipeline.")

@@ -312,7 +312,7 @@ rows, report = fill_text_diff(read_pairs("pairs.csv"), table, cfg)  # rows alrea
 | Path | Written by | Holds |
 |---|---|---|
 | `<out-dir>/<book>.csv` | `run`, `diff` | `img_id, sentence_id, ch_txt, vi_txt, text_diff`; UTF-8 with BOM |
-| `<out-dir>/<book>.xlsx` | `run`, `diff`, `render`, `apply` | sheet `align`, `ch_txt` and `vi_txt` in coloured runs (red `FF0000`, yellow `FFFF00`) |
+| `<out-dir>/<book>.xlsx` | `run`, `diff`, `render`, `apply` | sheet `align`, `ch_txt` and `vi_txt` in coloured runs (red `D32F2F`, yellow `D99A00`) |
 | `<out-dir>/<book>_align_report.json` | `run`, `diff` | counts, kinds, similarity, null and yellow rates, orphans, `unknown_chars`, notes, reading sources, `online`, suggestion and review counters, config |
 | `<out-dir>/<book>_align_detail.jsonl` | `run --detail` | per row: kind, Vietnamese image, phiên âm flag |
 | `<out-dir>/<book>_short_sentences.jsonl` | `run` | sentences below `--short-warn` tokens, with `merge: keep` to edit |

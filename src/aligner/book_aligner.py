@@ -1,11 +1,15 @@
+import ctypes
 import os
 import re
 import json
 import logging
 import statistics
+import subprocess
+import tempfile
 import unicodedata
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
+import numpy as np
 from src.aligner.dp_align import PhoneticDPAligner
 from src.dict_engine.lookup import DictionaryLookup
 from src.ocr.ppocr_adapter import PPOCRAdapter
@@ -23,6 +27,90 @@ logger = logging.getLogger(__name__)
 # Khớp số trang / tiêu đề Quốc ngữ dạng "- 48 - (589 )" hoặc "- ĐỒ - (58¿ )" ở mép trên/dưới
 _VI_HEADER_PATTERN = re.compile(r"^[-–—]\s*[^-\s]{1,8}\s*[-–—]\s*\([^)]{1,12}\)\s*$")
 _VI_NUM_HEADER_PATTERN = re.compile(r"^[-–—\s\d()¿/]+$")
+
+_DENSE_DP_C_SRC = r"""
+#include <stdint.h>
+#include <stdlib.h>
+
+int dense_dp(int n, int m, const uint8_t *cost, uint8_t *bt) {
+    size_t w = (size_t)m + 1;
+    int32_t *prev = (int32_t *)malloc(w * sizeof(int32_t));
+    int32_t *curr = (int32_t *)malloc(w * sizeof(int32_t));
+    if (!prev || !curr) {
+        free(prev);
+        free(curr);
+        return -1;
+    }
+    prev[0] = 0;
+    bt[0] = 0;
+    for (int j = 1; j <= m; ++j) {
+        prev[j] = j;
+        bt[j] = 3;
+    }
+    for (int i = 1; i <= n; ++i) {
+        curr[0] = i;
+        bt[(size_t)i * w] = 2;
+        const uint8_t *c_row = cost + (size_t)(i - 1) * (size_t)m;
+        uint8_t *b_row = bt + (size_t)i * w;
+        for (int j = 1; j <= m; ++j) {
+            int best = prev[j - 1] + (int)c_row[j - 1];
+            uint8_t op = 1;
+            int up = prev[j] + 1;
+            if (up < best) {
+                best = up;
+                op = 2;
+            }
+            int left = curr[j - 1] + 1;
+            if (left < best) {
+                best = left;
+                op = 3;
+            }
+            curr[j] = best;
+            b_row[j] = op;
+        }
+        int32_t *tmp = prev;
+        prev = curr;
+        curr = tmp;
+    }
+    free(prev);
+    free(curr);
+    return 0;
+}
+"""
+
+_DENSE_DP_KERNEL = None
+_DENSE_DP_TRIED = False
+
+
+def _get_dense_dp_kernel():
+    """Biên dịch và nạp kernel C Dense DP một lần vào /tmp để tránh OOM/chậm trên Python thuần."""
+    global _DENSE_DP_KERNEL, _DENSE_DP_TRIED
+    if _DENSE_DP_TRIED:
+        return _DENSE_DP_KERNEL
+    _DENSE_DP_TRIED = True
+    so_path = Path(tempfile.gettempdir()) / "sinom_dense_dp.so"
+    if not so_path.is_file():
+        c_path = Path(tempfile.gettempdir()) / "sinom_dense_dp.c"
+        c_path.write_text(_DENSE_DP_C_SRC, encoding="utf-8")
+        try:
+            subprocess.run(
+                ["gcc", "-O3", "-shared", "-fPIC", str(c_path), "-o", str(so_path)],
+                check=True,
+                capture_output=True,
+            )
+        except Exception as exc:
+            logger.warning(f"Không biên dịch được dense_dp C kernel ({exc}), dùng Python bytearray fallback.")
+            return None
+    try:
+        lib = ctypes.CDLL(str(so_path))
+        fn = lib.dense_dp
+        fn.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p]
+        fn.restype = ctypes.c_int
+        _DENSE_DP_KERNEL = fn
+    except Exception as exc:
+        logger.warning(f"Không nạp được dense_dp shared lib ({exc}), dùng Python bytearray fallback.")
+        _DENSE_DP_KERNEL = None
+    return _DENSE_DP_KERNEL
 
 
 class BookAligner:
@@ -176,48 +264,76 @@ class BookAligner:
         if n == 0 or m == 0:
             return [(nom_clean, vi_full)] if (nom_clean or vi_full) else []
 
-        # Ma trận quy hoạch động DP
-        dp = [[float("inf")] * (m + 1) for _ in range(n + 1)]
-        backtrack = [[None] * (m + 1) for _ in range(n + 1)]
-        dp[0][0] = 0.0
+        # Dense DP toàn ma trận (n+1) x (m+1) dùng mảng NumPy uint8 + kernel C gcc -O3
+        uniq_n: Dict[str, int] = {}
+        n_ids = np.empty(n, dtype=np.int32)
+        for idx, (nc, _, _) in enumerate(nom_tokens):
+            cid = uniq_n.get(nc)
+            if cid is None:
+                cid = len(uniq_n)
+                uniq_n[nc] = cid
+            n_ids[idx] = cid
 
-        for i in range(1, n + 1):
-            dp[i][0] = dp[i - 1][0] + 1.0
-            backtrack[i][0] = (i - 1, 0)
-        for j in range(1, m + 1):
-            dp[0][j] = dp[0][j - 1] + 1.0
-            backtrack[0][j] = (0, j - 1)
+        uniq_v: Dict[str, int] = {}
+        v_ids = np.empty(m, dtype=np.int32)
+        for idx, (vs, _, _) in enumerate(vi_tokens):
+            vid = uniq_v.get(vs)
+            if vid is None:
+                vid = len(uniq_v)
+                uniq_v[vs] = vid
+            v_ids[idx] = vid
 
-        for i in range(1, n + 1):
-            n_char = nom_tokens[i - 1][0]
-            for j in range(1, m + 1):
-                v_syl = vi_tokens[j - 1][0]
-                cost = 0.0 if self.dict_lookup.is_phonetic_match(n_char, v_syl) else 1.0
+        uniq_cost = np.ones((len(uniq_n), len(uniq_v)), dtype=np.uint8)
+        is_match = self.dict_lookup.is_phonetic_match
+        for nc, cid in uniq_n.items():
+            for vs, vid in uniq_v.items():
+                if is_match(nc, vs):
+                    uniq_cost[cid, vid] = 0
 
-                # Match / Substitution
-                if dp[i - 1][j - 1] + cost < dp[i][j]:
-                    dp[i][j] = dp[i - 1][j - 1] + cost
-                    backtrack[i][j] = (i - 1, j - 1)
-                # Deletion
-                if dp[i - 1][j] + 1.0 < dp[i][j]:
-                    dp[i][j] = dp[i - 1][j] + 1.0
-                    backtrack[i][j] = (i - 1, j)
-                # Insertion
-                if dp[i][j - 1] + 1.0 < dp[i][j]:
-                    dp[i][j] = dp[i][j - 1] + 1.0
-                    backtrack[i][j] = (i, j - 1)
+        cost_mat = np.ascontiguousarray(uniq_cost[n_ids[:, None], v_ids[None, :]])
+        bt = np.zeros((n + 1, m + 1), dtype=np.uint8)
+
+        kernel = _get_dense_dp_kernel()
+        if kernel is not None:
+            rc = kernel(n, m, cost_mat.ctypes.data, bt.ctypes.data)
+            if rc != 0:
+                raise MemoryError("dense_dp C kernel failed to allocate working rows")
+        else:
+            prev_row = list(range(m + 1))
+            bt[0, 1:] = 3
+            for i in range(1, n + 1):
+                c_row = cost_mat[i - 1].tolist()
+                b_row = bt[i]
+                b_row[0] = 2
+                curr_row = [i] + [0] * m
+                for j in range(1, m + 1):
+                    best = prev_row[j - 1] + c_row[j - 1]
+                    op = 1
+                    if prev_row[j] + 1 < best:
+                        best = prev_row[j] + 1
+                        op = 2
+                    if curr_row[j - 1] + 1 < best:
+                        best = curr_row[j - 1] + 1
+                        op = 3
+                    curr_row[j] = best
+                    b_row[j] = op
+                prev_row = curr_row
 
         # Traceback tìm ánh xạ từ vi token index sang nom token index
         vi_to_nom = {}
         curr_i, curr_j = n, m
         while curr_i > 0 or curr_j > 0:
-            prev = backtrack[curr_i][curr_j]
-            if not prev:
+            op = int(bt[curr_i, curr_j])
+            if op == 1:
+                curr_i -= 1
+                curr_j -= 1
+                vi_to_nom[curr_j] = curr_i
+            elif op == 2:
+                curr_i -= 1
+            elif op == 3:
+                curr_j -= 1
+            else:
                 break
-            prev_i, prev_j = prev
-            if prev_i < curr_i and prev_j < curr_j:
-                vi_to_nom[prev_j] = prev_i
-            curr_i, curr_j = prev_i, prev_j
 
         # Phân đoạn câu Nôm tương ứng từng câu Quốc ngữ
         results = []
@@ -274,7 +390,7 @@ class BookAligner:
             if vi_s is None:
                 syls = [read(c) for c in nom_s if unicodedata.category(c) in ("Lo", "Co")]
                 vi_s = " ".join(syls)
-                vi_s = vi_s[:1].upper() + vi_s[1:]
+                vi_s = vi_s.upper() if self._NOM_HEADING_RE.fullmatch(nom_s) else vi_s[:1].upper() + vi_s[1:]
             out.append((img, nom_s, vi_s))
         return out
 
@@ -369,14 +485,148 @@ class BookAligner:
             "vi_label": str(vi_dir / "Label.txt"),
         }
 
+    _NOM_HEADING_RE = re.compile(r"(調次[壹没𠄩𠀧𦊚𠄼𦒹𬙞參𠔭𠃩𨑮𠄻廿卄卅]+)")
+
+    @staticmethod
+    def _is_vi_heading(line: str) -> bool:
+        """Dòng tiêu đề in hoa toàn bộ ('SÁCH DẠY ĐẤNG LÀM NGƯỜI SỬA MÌNH', 'ĐIỀU THỨ NHẤT')."""
+        letters = [c for c in line if c.isalpha()]
+        return len(letters) >= 4 and all(c.isupper() for c in letters)
+
+    def _split_vi_lines(self, vi_lines: List[str]) -> List[str]:
+        """Tách câu Quốc ngữ, coi mỗi tiêu đề in hoa là một câu riêng như bản Quốc ngữ.
+
+        Tiêu đề không có dấu chấm nên bộ tách câu sẽ gộp nó vào câu sau. Ở đây cắt văn bản
+        tại các dòng tiêu đề: dòng 'ĐIỀU THỨ ...' luôn đứng riêng, các dòng in hoa liền nhau
+        khác (tên sách xuống dòng 'SÁCH DẠY' / 'ĐẤNG LÀM NGƯỜI SỬA MÌNH') gộp thành một câu.
+        """
+        def body(lines: List[str]) -> List[str]:
+            if not lines:
+                return []
+            text = self.cleaner.clean_spaces(self.cleaner.fix_line_break_hyphens("\n".join(lines)))
+            return self.splitter.split_quoc_ngu(text)
+
+        sents: List[str] = []
+        buf: List[str] = []
+        heading: List[str] = []
+        for ln in vi_lines:
+            if self._is_vi_heading(ln):
+                sents.extend(body(buf))
+                buf = []
+                if ln.startswith("ĐIỀU THỨ"):
+                    if heading:
+                        sents.append(" ".join(heading))
+                    sents.append(ln)
+                    heading = []
+                else:
+                    heading.append(ln)
+                continue
+            if heading:
+                sents.append(" ".join(heading))
+                heading = []
+            buf.append(ln)
+        if heading:
+            sents.append(" ".join(heading))
+        sents.extend(body(buf))
+        return sents
+
+    _VI_TOC_NUM_RE = re.compile(r"^\d+\s*[-–]")
+    _CH_TOC_NUM_RE = re.compile(r"^[一二三四五六七八九十百卄廿卅]{1,3}$")
+    _CH_TOC_PAGE_RE = re.compile(r"^(?:第.{1,3}張|[一二三四五六七八九十百卄廿卅]{1,6})$")
+
+    @classmethod
+    def _is_front_or_toc_pair(cls, ch_boxes: List[Dict[str, Any]], vi_boxes: List[Dict[str, Any]]) -> bool:
+        """Nhận diện trang bìa, trang bản quyền hoặc trang Mục lục để giữ ranh giới trang và tách từng mục 1-1."""
+        if not ch_boxes or not vi_boxes:
+            return False
+        vi_lines = [" ".join(PPOCRAdapter.clean_transcription(b.get("transcription", "")).split()) for b in vi_boxes]
+        vi_lines = [ln for ln in vi_lines if ln]
+        joined_vi = " ".join(vi_lines)
+        ch_texts = [PPOCRAdapter.clean_transcription(b.get("transcription", "")) for b in ch_boxes]
+        if any(s in joined_vi for s in ("MỤC LỤC", "Mục Lục Chung")):
+            return True
+        if len(vi_lines) <= 6 and (
+            ("Giám Mục" in joined_vi and "Thiên Chúa" in joined_vi)
+            or ("SÁCH DẠY" in joined_vi and "ĐIỀU THỨ" not in joined_vi and len(ch_texts) <= 2)
+        ):
+            return True
+        return sum(1 for ln in vi_lines if cls._VI_TOC_NUM_RE.match(ln)) >= 3
+
+    @classmethod
+    def _pair_front_or_toc_entries(
+        cls,
+        ch_boxes: List[Dict[str, Any]],
+        vi_boxes: List[Dict[str, Any]],
+    ) -> Optional[List[Tuple[str, str]]]:
+        """Ghép 1-1 các dòng bìa/bản quyền hoặc từng mục Mục lục (gồm số mục, tiêu đề, số trang)."""
+        vi_lines = [" ".join(PPOCRAdapter.clean_transcription(b.get("transcription", "")).split()) for b in vi_boxes]
+        vi_lines = [ln for ln in vi_lines if ln]
+        ch_lines = ["".join(PPOCRAdapter.clean_transcription(b.get("transcription", "")).split()) for b in ch_boxes]
+        ch_lines = [ln for ln in ch_lines if ln]
+        if not vi_lines or not ch_lines:
+            return None
+
+        joined_vi = " ".join(vi_lines)
+        # Trang bìa (ví dụ 011 <-> 624)
+        if len(ch_lines) == 1 and "SÁCH DẠY" in joined_vi and not any(cls._VI_TOC_NUM_RE.match(ln) for ln in vi_lines):
+            return [(ch_lines[0], joined_vi)]
+        # Trang bản quyền / năm in (ví dụ 012 <-> 623)
+        if len(ch_lines) == 2 and "Giám Mục" in joined_vi:
+            year_vi = " ".join(ln for ln in vi_lines if "Giám Mục" not in ln)
+            pub_vi = " ".join(ln for ln in vi_lines if "Giám Mục" in ln)
+            if year_vi and pub_vi:
+                return [(ch_lines[0], year_vi), (ch_lines[1], pub_vi)]
+
+        # Trang Mục lục: phân nhóm theo từng mục Quốc ngữ và từng cột Hán Nôm
+        vi_entries: List[str] = []
+        curr_vi: List[str] = []
+        for ln in vi_lines:
+            if ln in ("MỤC LỤC", "Mục Lục Chung") or ln.startswith("SÁCH DẠY ĐẤNG LÀM"):
+                if curr_vi:
+                    vi_entries.append(" ".join(curr_vi))
+                    curr_vi = []
+                vi_entries.append(ln)
+            elif cls._VI_TOC_NUM_RE.match(ln):
+                if curr_vi:
+                    vi_entries.append(" ".join(curr_vi))
+                curr_vi = [ln]
+            else:
+                curr_vi.append(ln)
+        if curr_vi:
+            vi_entries.append(" ".join(curr_vi))
+
+        ch_entries: List[str] = []
+        i = 0
+        while i < len(ch_lines):
+            tok = ch_lines[i]
+            if tok in ("目錄", "目錄終") or tok.startswith("𱏺𠰺等濫"):
+                ch_entries.append(tok)
+                i += 1
+            elif cls._CH_TOC_NUM_RE.fullmatch(tok) and i + 1 < len(ch_lines):
+                parts = [tok, ch_lines[i + 1]]
+                i += 2
+                if i < len(ch_lines) and cls._CH_TOC_PAGE_RE.fullmatch(ch_lines[i]):
+                    parts.append(ch_lines[i])
+                    i += 1
+                ch_entries.append("".join(parts))
+            else:
+                ch_entries.append(tok)
+                i += 1
+
+        if len(ch_entries) == len(vi_entries) and ch_entries:
+            return list(zip(ch_entries, vi_entries))
+        return None
+
     def project_book_pairs(
         self,
         book_dir: str,
         book_name: str,
         clean_labels_dir: Optional[str] = None,
+        preserve_curated_labels: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
-        Đọc Label.txt, lọc box rác ngoài khung, nối câu xuyên trang và chiếu ranh giới câu DP
+        Đọc Label.txt, (tùy chọn lọc box rác ngoài khung nếu không giữ nguyên nhãn đã hiệu đính),
+        nối câu xuyên trang (ngoại trừ trang bìa/mục lục) và chiếu ranh giới câu DP
         để tạo danh sách cặp câu sạch `[{"img_id", "sentence_id", "ch_txt", "vi_txt"}]`.
         """
         ch_label_path = os.path.join(book_dir, "ch", "Label.txt")
@@ -391,14 +641,21 @@ class BookAligner:
         raw_ch_pages = self.load_label_file(ch_label_path)
         raw_vi_pages = self.load_label_file(vi_label_path)
 
-        ch_pages_data = {
-            img: PPOCRAdapter.sort_boxes_reading_order(self.filter_body_boxes(boxes, "ch"), script_type="ch")
-            for img, boxes in raw_ch_pages.items()
-        }
-        vi_pages_data = {
-            img: self.filter_body_boxes(boxes, "vi")
-            for img, boxes in raw_vi_pages.items()
-        }
+        if preserve_curated_labels is None:
+            preserve_curated_labels = clean_labels_dir is None
+
+        if preserve_curated_labels:
+            ch_pages_data = raw_ch_pages
+            vi_pages_data = raw_vi_pages
+        else:
+            ch_pages_data = {
+                img: PPOCRAdapter.sort_boxes_reading_order(self.filter_body_boxes(boxes, "ch"), script_type="ch")
+                for img, boxes in raw_ch_pages.items()
+            }
+            vi_pages_data = {
+                img: self.filter_body_boxes(boxes, "vi")
+                for img, boxes in raw_vi_pages.items()
+            }
 
         clean_paths = {}
         if clean_labels_dir:
@@ -427,6 +684,19 @@ class BookAligner:
                         pending = {"ch": [], "vi": []}
                     stitched_pairs.append(pair)
                     continue
+                if (
+                    len(pair["ch"]) == 1
+                    and len(pair["vi"]) == 1
+                    and self._is_front_or_toc_pair(
+                        ch_pages_data.get(pair["ch"][0], []),
+                        vi_pages_data.get(pair["vi"][0], []),
+                    )
+                ):
+                    if pending["ch"]:
+                        stitched_pairs.append(pending)
+                        pending = {"ch": [], "vi": []}
+                    stitched_pairs.append({**pair, "_structured_toc": True})
+                    continue
                 pending["ch"].extend(pair["ch"])
                 pending["vi"].extend(pair["vi"])
                 tail = " ".join(
@@ -448,12 +718,24 @@ class BookAligner:
                             PPOCRAdapter.clean_transcription(b.get("transcription", ""))
                             for b in ch_pages_data.get(image, [])
                         ))
-                        if page_text.strip():
-                            raw_sentence_pairs.append((image, page_text, None))
-                            predicted_imgs.add(image)
+                        # tiêu đề 'ĐIỀU THỨ ...' (調次...) là một câu riêng như bản Quốc ngữ
+                        for piece in self._NOM_HEADING_RE.split(page_text):
+                            if piece.strip():
+                                raw_sentence_pairs.append((image, piece, None))
+                                predicted_imgs.add(image)
                     continue
                 if not ch_imgs or not vi_imgs:
                     continue
+
+                if pair.get("_structured_toc") and len(ch_imgs) == 1 and len(vi_imgs) == 1:
+                    struct_pairs = self._pair_front_or_toc_entries(
+                        ch_pages_data.get(ch_imgs[0], []),
+                        vi_pages_data.get(vi_imgs[0], []),
+                    )
+                    if struct_pairs:
+                        for nom_s, vi_s in struct_pairs:
+                            raw_sentence_pairs.append((ch_imgs[0], TextCleaner.normalize_nfc(nom_s), TextCleaner.normalize_nfc(vi_s)))
+                        continue
 
                 ch_parts = []
                 ch_spans = []
@@ -480,7 +762,7 @@ class BookAligner:
                 if not ch_text and not vi_text:
                     continue
 
-                vi_sents = self.splitter.split_quoc_ngu(vi_text)
+                vi_sents = self._split_vi_lines(vi_raw_lines)
                 if self.method == "nlp" and vi_sents:
                     sentence_pairs = self.align_and_project_page(ch_text, vi_sents)
                 else:

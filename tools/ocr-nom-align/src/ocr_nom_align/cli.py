@@ -87,7 +87,7 @@ def cfg_options(f):
 
 
 def colour_options(f):
-    for name, default in (("black", "000000"), ("warn", "FFFF00"), ("error", "FF0000")):
+    for name, default in (("black", "000000"), ("warn", "D99A00"), ("error", "D32F2F")):
         f = click.option(
             f"--{name}-color",
             f"{name}_color",

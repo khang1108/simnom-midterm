@@ -1,0 +1,259 @@
+[
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).032.jpg",
+  "match": [
+   "ẳng làm việc kẻ có đạo phải làm thì"
+  ],
+  "replace": [],
+  "note": "box ma chồng lên dòng 'chẳng làm việc...' (lặp nội dung)"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).142.jpg",
+  "match": [
+   "ồn là sự thiệt hại dườ",
+   "hồn là sự thiệt hại dườ"
+  ],
+  "replace": [],
+  "note": "box ma chồng lên dòng 'hồn là sự thiệt hại dường nào.'"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).275.jpg",
+  "match": [
+   "phàn nàn trách mình, ăn năn vì đã bỏ"
+  ],
+  "replace": [
+   {
+    "transcription": "phàn nàn trách mình, ăn năn vì đã bỏ ma quỉ,",
+    "points": [
+     [
+      162,
+      327
+     ],
+     [
+      915,
+      327
+     ],
+     [
+      915,
+      371
+     ],
+     [
+      162,
+      371
+     ]
+    ]
+   }
+  ],
+  "note": "OCR thiếu 'ma quỉ,' cuối dòng"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).275.jpg",
+  "match": [
+   "nhân, bội bạc cừng Đặng rất Thánh, rất. trọng"
+  ],
+  "replace": [
+   {
+    "transcription": "lại lở lại với nó. Ai mà ở vô phép, khinh dễ, bất",
+    "points": [
+     [
+      162,
+      364
+     ],
+     [
+      915,
+      364
+     ],
+     [
+      915,
+      403
+     ],
+     [
+      162,
+      403
+     ]
+    ]
+   },
+   {
+    "transcription": "nhân, bội bạc cùng Đấng rất Thánh, rất trọng",
+    "points": [
+     [
+      162,
+      404
+     ],
+     [
+      913,
+      404
+     ],
+     [
+      913,
+      446
+     ],
+     [
+      162,
+      446
+     ]
+    ]
+   }
+  ],
+  "note": "tách lại đúng từng dòng in"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).275.jpg",
+  "match": [
+   "lại lở lại với nó. Ai mà ở vô phép, khinh dẽ, bất nhân, bội bạc cùng Đấng rất Thánh, rất."
+  ],
+  "replace": [],
+  "note": "box gộp hai dòng in (đã tách ở mục trên)"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).276.jpg",
+  "match": [
+   "lớn bé qua không dâu, cùng chẳng dễ một tội nặng nhẹ nào mà chẳng xét, cùng xét là mấy"
+  ],
+  "replace": [],
+  "note": "box gộp hai dòng, chồng lên dòng 2-3"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).276.jpg",
+  "match": [
+   "nặng nhẹ nào mà chẳng xét, cũng xét là mấy lần và những sự làm cho tội ấy ra nhẹ hay là"
+  ],
+  "replace": [
+   {
+    "transcription": "nặng nhẹ nào mà chẳng xét, cùng xét là mấy",
+    "points": [
+     [
+      156,
+      383
+     ],
+     [
+      884,
+      383
+     ],
+     [
+      884,
+      421
+     ],
+     [
+      156,
+      421
+     ]
+    ]
+   },
+   {
+    "transcription": "lần và những sự làm cho tội ấy ra nhẹ hay là",
+    "points": [
+     [
+      156,
+      424
+     ],
+     [
+      882,
+      424
+     ],
+     [
+      882,
+      462
+     ],
+     [
+      156,
+      462
+     ]
+    ]
+   }
+  ],
+  "note": "tách box gộp hai dòng in"
+ },
+ {
+  "book": 2,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 2).096.jpg",
+  "match": [
+   "chỉ"
+  ],
+  "replace": [],
+  "note": "box rác (vết mực đầu dòng)"
+ },
+ {
+  "book": 2,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 2).096.jpg",
+  "match": [
+   "U'"
+  ],
+  "replace": [],
+  "note": "box rác"
+ },
+ {
+  "book": 2,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 2).248.jpg",
+  "match": [
+   "họ"
+  ],
+  "replace": [],
+  "note": "box rác do chữ Đ trang trí của tiêu đề"
+ },
+ {
+  "book": 1,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 1).274.jpg",
+  "match": [
+   "ấy cho được lở ra lòng nghịch cùng Người"
+  ],
+  "replace": [],
+  "note": "box ma chồng lên dòng 'ơn ấy cho được lở ra lòng nghịch cùng Người,'"
+ },
+ {
+  "book": 2,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 2).108.jpg",
+  "match": [
+   "cùng các quỷ dữ tợn, xấu xa, gớm ghiếc và"
+  ],
+  "replace": [
+   {
+    "transcription": "cùng các quỷ dữ tợn, xấu xa, gớm ghiếc và ở",
+    "points": [
+     [
+      118,
+      348
+     ],
+     [
+      828,
+      348
+     ],
+     [
+      828,
+      383
+     ],
+     [
+      118,
+      383
+     ]
+    ]
+   }
+  ],
+  "note": "chữ 'ở' cuối dòng bị OCR tách thành box riêng"
+ },
+ {
+  "book": 2,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 2).108.jpg",
+  "match": [
+   "Ơ.\ng"
+  ],
+  "replace": [],
+  "note": "box dọc gộp chữ cuối hai dòng ('ở', 'g' của 'giống')"
+ },
+ {
+  "book": 2,
+  "image": "T1_Sách Dạy Đấng Làm Người Sửa Mình (Tập 2).211.jpg",
+  "match": [
+   "I."
+  ],
+  "replace": [],
+  "note": "box rác (vết bẩn cạnh số trang)"
+ }
+]

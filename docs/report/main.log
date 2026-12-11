@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.10.29)  29 NOV 2026 18:13
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.10.29)  11 DEC 2026 18:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -977,21 +977,21 @@ Underfull \hbox (badness 3471) in paragraph at lines 167--167
  []
 
 LaTeX Font Info:    Font shape `TU/cmuntt(0)/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 177.
+(Font)              scaled to size 10.07397pt on input line 184.
 LaTeX Font Info:    Font shape `TU/NomNaTong-Regular(0)/m/n' will be
-(Font)              scaled to size 11.60696pt on input line 188.
+(Font)              scaled to size 11.60696pt on input line 195.
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
 LaTeX Font Info:    Font shape `TU/cmuntt(0)/b/n' will be
-(Font)              scaled to size 10.07397pt on input line 193.
+(Font)              scaled to size 10.07397pt on input line 200.
 LaTeX Font Info:    Font shape `TU/cmuntt(0)/m/n' will be
-(Font)              scaled to size 7.35999pt on input line 193.
+(Font)              scaled to size 7.35999pt on input line 200.
 [1
 
 
 ]
 LaTeX Font Info:    Font shape `TU/NotoSerifCJKTC(0)/m/n' will be
-(Font)              scaled to size 10.51207pt on input line 205.
+(Font)              scaled to size 10.51207pt on input line 212.
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
  [2]
@@ -1005,22 +1005,24 @@ File: images/ch_annotated.jpg Graphic file (type bmp)
 <images/ch_annotated.jpg>
 File: images/vi_annotated.jpg Graphic file (type bmp)
 <images/vi_annotated.jpg>
-
-Underfull \hbox (badness 10000) in paragraph at lines 432--432
+File: images/khtn.png Graphic file (type bmp)
+<images/khtn.png>
+ [5]
+Underfull \hbox (badness 10000) in paragraph at lines 469--469
 []|\TU/cmunrm(0)/m/n/10 Qwen2.5-VL-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 432--432
+Underfull \hbox (badness 10000) in paragraph at lines 469--469
 []|\TU/cmunrm(0)/m/n/10 Qwen2.5-VL-
  []
 
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
-[5] (./main.bbl)
+[6] (./main.bbl)
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
- [6]
+ [7]
 File: images/ppocrlabel_t1_587.png Graphic file (type bmp)
 <images/ppocrlabel_t1_587.png>
 File: images/ppocrlabel_t1_048.png Graphic file (type bmp)
@@ -1031,34 +1033,34 @@ File: images/calc_t2_csv.png Graphic file (type bmp)
 <images/calc_t2_csv.png>
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
- [7
+ [8
 
 
 ]
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
- [8]
+ [9]
 File: images/t2_387_unencoded_glyph.png Graphic file (type bmp)
 <images/t2_387_unencoded_glyph.png>
 File: images/t2_294_reading_excerpt.png Graphic file (type bmp)
 <images/t2_294_reading_excerpt.png>
 File: images/khtn.png Graphic file (type bmp)
 <images/khtn.png>
- [9] (./main.aux)
+ [10] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9867EF0B5473190CA4BFBEF184D56CA9;2922.
+(rerunfilecheck)             Checksum: DCCCF90A5716A6ABEFD785BFA8B308FE;3052.
  ) 
 Here is how much of TeX's memory you used:
  25485 strings out of 469756
  522321 string characters out of 5469259
- 961158 words of memory out of 5000000
+ 962210 words of memory out of 5000000
  53655 multiletter control sequences out of 15000+600000
  636381 words of font info for 124 fonts, out of 8000000 for 9000
  264 hyphenation exceptions out of 8191
- 84i,24n,94p,530b,863s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,24n,94p,620b,863s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (9 pages, 221320 bytes).
+Output written on main.xdv (10 pages, 248544 bytes).

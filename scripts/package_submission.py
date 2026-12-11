@@ -68,7 +68,7 @@ def create_source_zip(source_zip_path: str, root_dir: str) -> None:
     """Tạo source.zip chứa toàn bộ mã nguồn sạch sẽ và pinned dependencies."""
     logger.info(f"Đang đóng gói source.zip tại {source_zip_path}...")
     exclude_dirs = {
-        ".git", ".gemini", "__pycache__", ".pytest_cache", ".venv", "venv",
+        ".git", ".gemini", ".playwright-mcp", ".claude", "__pycache__", ".pytest_cache", ".venv", "venv",
         "data", "output", "build", "dist", ".idea", ".vscode"
     }
     exclude_extensions = {".pyc", ".pyo", ".pyd", ".pdf", ".zip", ".tar.gz", ".db"}

@@ -107,7 +107,9 @@ python scripts/run_official_align.py --book-dir "$B" --out-dir "$B"
 ```
 - `prepare_books.py`: cắt ảnh theo `configs/books_structure.json`, xoay các trang scan ngược (`rotate_180`), ghép lại các trang Nôm đặt sai chỗ (`pair_segments`), chép PDF gốc thành `<Tên sách>.pdf` và ghép `<Tên sách>_updated.pdf` từ ảnh đã nộp, tạo `_image_map.json`.
 - `src.ocr.runner`: OCR `ch/` (Kim Hán Nôm), `vi/`, `intro/`, `ref/`, `toc/` (Qwen3-VL), đổi ký tự riêng PUA của Kim sang Unicode chuẩn theo `configs/pua_to_unicode.csv` (Unihan `kIRG_VSource` hoặc đối chiếu IDS; chữ chưa có trong Unicode ghi `〓`), sửa chữ Kim nhận nhầm hình theo `configs/kim_glyph_fix.csv`, rồi chạy ROVER.
-- `run_official_align.py`: dóng hàng, tính `text_diff`, xuất `.csv`, `.xlsx`, `_placeholder_map.json` (khi có `〓`, tự kiểm 7 điều kiện của Quy định v2.6), chạy `check`, `check-diff --final`, `score`. File trung gian `_pairs.csv`, `_align_report.json` ghi vào `data/processed/_extras/<Tên sách>/` (đưa vào `extras.zip`).
+- Cuối `src.ocr.runner` áp `configs/manual_fixes.csv` (cột `book,folder,image,line,pos,old,new,note`): các chỗ đã rà soát bằng mắt, gồm lỗi chính tả Quốc ngữ (dấu, d/đ, rác OCR) và chữ Nôm Kim nhận nhầm hình (so với cùng chữ in rõ ở trang khác). Trước đó áp `configs/vi_box_edits.json`: xoá box Quốc ngữ "ma" chồng lên dòng khác, tách box gộp hai dòng in (tìm box theo nội dung; chỉ số `line` trong `manual_fixes.csv` tính sau bước này). Chạy lại an toàn (chỗ đã sửa thì bỏ qua). Áp riêng cho Label đã có: `python scripts/apply_manual_fixes.py`. Âm đọc Nôm Công giáo mà từ điển thiếu nằm trong `configs/catholic_nom_readings.csv`.
+- Bước cuối `src.ocr.runner` chạy `scripts/fit_boxes.py`: box ôm theo mực in. Box Quốc ngữ và cột Hán Nôm bỏ phần dư so với chữ, nới ra khi cạnh box cắt ngang nét (chừa lề vài px, không lấn sang box bên cạnh, bỏ qua đường kẻ cột và khung trang). Box từng chữ trong `Label_char.txt` cắt tại khe trống giữa hai chữ thay vì chia đều. Chạy lại cho cùng kết quả. Chạy riêng cho Label đã có: `python scripts/fit_boxes.py` (thêm `--dry-run` để chỉ đếm số box thay đổi).
+- `run_official_align.py`: dóng hàng (mỗi tiêu đề in hoa như "SÁCH DẠY ĐẤNG LÀM NGƯỜI SỬA MÌNH", "ĐIỀU THỨ NHẤT" là một câu riêng như bản Quốc ngữ), tính `text_diff`, xuất `.csv`, `.xlsx`, `_placeholder_map.json` (khi có `〓`, tự kiểm 7 điều kiện của Quy định v2.6), chạy `check`, `check-diff --final`, `score`. File trung gian `_pairs.csv`, `_align_report.json` ghi vào `data/processed/_extras/<Tên sách>/` (đưa vào `extras.zip`).
 - Mọi kết quả OCR được cache trong `data/ocr_cache.db`; chạy lại không gọi lại API hay mô hình.
 
 ### Cách 1: Chạy toàn bộ quy trình tự động (End-to-End)
@@ -159,7 +161,7 @@ python3 scripts/run_pipeline.py \
 - Tự động nối các câu bị đứt đoạn do chuyển trang (`PageStitcher`).
 - Dóng hàng ngữ âm từng câu Nôm với Quốc ngữ, tính toán `text_diff` với toạ độ Unicode chuẩn xác.
 - Xuất file `<Tên sách>.csv` (UTF-8 with BOM).
-- Xuất file `<Tên sách>.xlsx` với màu sắc trực quan (Đen = Khớp, Đỏ = `error`, Vàng = `warn`).
+- Xuất file `<Tên sách>.xlsx` với màu sắc trực quan (Đen = Khớp, Đỏ `D32F2F` = `error`, Vàng `D99A00` = `warn`).
 - In bảng tổng kết độ tương đồng (%) theo đúng công thức Quy định v2.6.
 
 #### Giai đoạn 4: Đóng gói bài nộp chuẩn Rubric

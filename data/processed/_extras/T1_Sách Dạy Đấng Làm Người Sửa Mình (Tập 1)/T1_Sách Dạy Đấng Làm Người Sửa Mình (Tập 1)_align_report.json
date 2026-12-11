@@ -5,28 +5,28 @@
   },
   "meaning_rows": 0,
   "mode": "phonetic",
-  "rows": 2141,
+  "rows": 2180,
   "suggested_fallback": 0,
   "suggested_similar": 0,
   "yellow_by_reason": {
-    "number": 21
+    "number": 82
   },
   "similar_parse_errors": 0,
-  "phonetic_rows": 2141,
+  "phonetic_rows": 2180,
   "null_rows": 0,
   "null_rate": 0.0,
-  "nom_chars_phonetic": 69586,
-  "yellow_chars": 48,
-  "yellow_rate": 0.0006897939240651855,
+  "nom_chars_phonetic": 69736,
+  "yellow_chars": 277,
+  "yellow_rate": 0.003972123436962257,
   "warn_reviewed": 0,
-  "warn_unreviewed": 21,
+  "warn_unreviewed": 82,
   "suggested_fallback_chars": 0,
   "suggested_similar_chars": 0,
-  "red_chars": 1288,
-  "scored_chars": 69538,
-  "similarity": 98.14777531709281,
+  "red_chars": 185,
+  "scored_chars": 69459,
+  "similarity": 99.73365582573892,
   "kinds": {
-    "1-1": 2141
+    "1-1": 2180
   },
   "reading_sources": [
     "data/entries/btcn.jsonl",
@@ -67,8 +67,10 @@
     "nom_order": "asc",
     "allow_skip": false,
     "fallback_max_dist": 0.5,
-    "error_color": "FF0000",
-    "warn_color": "FFFF00",
+    "error_color": "D32F2F",
+    "warn_color": "D99A00",
     "black_color": "000000"
-  }
+  },
+  "suggestions_accepted": {},
+  "suggestions_rejected": {}
 }

@@ -101,7 +101,7 @@ Nguyễn Phúc Khang (24120068, nhóm trưởng) và Võ Quang Phúc (24120414)\
 {\small Nhập môn xử lý ngôn ngữ tự nhiên (CQ2024/25)\\
 Giảng viên: PGS. TS. Đinh Điền, TS. Nguyễn Hồng Bửu Long, ThS. Nguyễn Thành Giang,\\
 ThS. Lê Đức Khoan, ThS. Lương An Vinh\\
-Thành phố Hồ Chí Minh, ngày 29 tháng 11 năm 2026}
+Thành phố Hồ Chí Minh, ngày 6 tháng 12 năm 2026}
 \end{center}
 }]
 
@@ -146,7 +146,7 @@ chuyền hay không?
 \node[core, right=7mm of lex, yshift=-7.7mm, text width=25.5mm] (dp1)
   {Quy hoạch động tầng 1\\Chiếu ranh giới câu};
 \node[box, right=of dp1, text width=25.5mm] (dp2)
-  {Quy hoạch động tầng 2\\Levenshtein \& MLE nội tại};
+  {DP tầng 2, MLE nội tại\\\& gợi ý gần hình IDS};
 
 \draw[arr] (ch_prep) -- (ch_pua);
 \draw[darr] (ch_pua) -- node[above, font=\scriptsize] {tra âm} (lex);
@@ -172,6 +172,13 @@ hai trang Nôm $359$ và $358$ của Tập~1 khuyết bản phiên âm đối �
 xử lý riêng. Các thành phần ngoài chính văn như khung viền, chữ gáy sách và
 dòng tiêu đề số trang (dạng \textit{- 48 - ( 589 )}) được lọc bỏ bằng quy tắc
 vị trí kết hợp biểu thức chính quy để tránh làm nhiễu chuỗi dóng hàng.
+Sau OCR, mọi khung chữ được khớp lại theo nét mực in: điểm mực là điểm tối hơn
+nền cục bộ (lọc trung vị) từ $30$ mức xám trở lên, nhờ đó trang in mờ vẫn nhận
+đúng chữ còn chữ in thấu từ mặt sau thì bị bỏ qua. Cạnh khung chỉ co vào ở
+những phần không có mực, và nới ra khi đang cắt ngang nét chữ, chừa lề vài
+điểm ảnh, không lấn sang khung kế bên, đường kẻ cột hay khung trang. Khung
+từng chữ Nôm được cắt tại khe trống giữa hai chữ thay vì chia đều theo chiều
+cao cột.
 
 Mọi chuỗi văn bản đều được chuẩn hóa về dạng dựng sẵn Unicode NFC và xóa bỏ các
 ký tự chọn dạng (\texttt{U+FE00}--\texttt{U+FE0F} và
@@ -186,9 +193,9 @@ thức hợp nhất đạt $329.651$ mục âm đọc (trên $90.834$ tự hình
 $122.350$ liên kết chữ dị thể hai chiều $V(c)$. Ngoài từ vựng thế tục, ngữ liệu
 Công giáo đầu thế kỷ XX sử dụng nhiều từ giả tá và phiên âm tên riêng lặp lại
 xuyên suốt sách như \nom{支秋} (\textit{Giê-su}), \nom{衣計移加}
-(\textit{I-ghe-rê-gia}), \nom{樞姚} (\textit{Giu-dêu}), \nom{最思} (\textit{tối
-tăm}), \nom{諫讓} (\textit{khiêm nhường}), \nom{識傳} (\textit{Sấm Truyền}) và
-\nom{嚉靈魂} (\textit{rỗi linh hồn}); nhóm bổ sung trực tiếp nhóm âm đọc này
+(\textit{I-ghe-rê-gia}), \nom{支由加林} (\textit{Giê-ru-sa-lem}), \nom{識傳}
+(\textit{Sấm Truyền}), \nom{搛} (\textit{đâm}), \nom{憫} (\textit{lắng}) và
+\nom{偃} (\textit{gìn}); nhóm bổ sung trực tiếp $57$ mục âm đọc đặc thù này
 vào bảng tra cứu chuyên biệt.
 
 \section{Phương pháp}
@@ -277,7 +284,10 @@ Quốc ngữ xét ngữ cảnh cặp từ $(w_t, w_{t+1})$ quanh dấu chấm đ
 nhầm tại các viết tắt đa chấm (\textit{v.v.}, \textit{đ.c.}), chức danh Công
 giáo (\textit{Lm.}, \textit{St.}, \textit{Th.}), tên sách Kinh Thánh đi trước
 chữ số chương (\textit{Mt. 5}, \textit{Ga. 3}), chữ số La Mã hoặc khi từ kế
-tiếp viết thường.
+tiếp viết thường. Các dòng tiêu đề in hoa được tách thành câu riêng như bản
+Quốc ngữ: tên sách (\textit{SÁCH DẠY ĐẤNG LÀM NGƯỜI SỬA MÌNH}) một câu, số
+điều (\textit{ĐIỀU THỨ NHẤT}) một câu, câu chủ đề của điều một câu; phía Hán
+Nôm cũng ngắt tại cụm \nom{調次}$\ldots$ tương ứng.
 
 Do văn bản Hán Nôm cổ thường thiếu dấu câu hoặc ngắt câu khác với bản phiên âm,
 ở tầng~1 nhóm không tách câu Hán Nôm độc lập mà dóng trực tiếp toàn bộ dãy phần
@@ -312,7 +322,17 @@ $587.1$ kết thúc tại \textit{mà thôi} (\nom{麻崔}) và câu $587.2$ m�
 Nôm chứa chữ mở đầu để tra cứu lại trên ảnh quét, đồng thời các đoạn biên
 khuyết một vế được gộp vào câu liền kề.
 
-\subsection{Đối chiếu trong câu (DP tầng 2) và ước lượng âm ở trang khuyết}
+Riêng $41$ đề mục của phần mục lục song ngữ trên năm cặp trang đầu Tập~1 có bố
+cục hai cột đối chiếu riêng biệt (số mục -- nhan đề -- số trang cuối dòng),
+nên nhóm phân tách và ghép cặp trực tiếp $1$--$1$ theo từng mục thay vì nối
+tràn qua trang nhằm ngăn số trang chữ Hán bị đẩy sang mục kế tiếp. Về mặt tính
+toán, thuật toán quy hoạch động đầy đủ kích thước $(N+1)\times(M+1)$ cho các
+cụm trang dài được triển khai bằng ma trận truy vết $8$-bit liên tục biên dịch
+sang mã máy gốc, giúp giữ nguyên nghiệm tối ưu chính xác của bài toán không cắt
+tỉa dải trong khi giảm mạnh bộ nhớ và thời gian thực thi trên bộ xử lý trung
+tâm.
+
+\subsection{Đối chiếu trong câu (DP tầng 2), gợi ý chữ gần hình và ước lượng âm ở trang khuyết}
 Trong từng cặp câu đã chiếu, bộ đối chiếu áp dụng khoảng cách Levenshtein có
 trọng số~\cite{levenshtein1966} (tách phân đoạn độc lập tại các ký hiệu khuyết
 chữ nếu hai vế có cùng số lượng). Chi phí ghép ở tầng~2 phân làm ba mức: $0$
@@ -321,6 +341,19 @@ số, và $1$ khi chữ đã có trong từ điển nhưng khác âm hoặc là 
 Phép chèn và xóa đều mang chi phí $1$; khi truy vết từ cuối câu, nhánh khoảng
 trống được ưu tiên để gom phần lặp ký tự (như \nom{命命命}) về cuối cụm khi
 đánh dấu sai khác.
+
+Trước khi dóng hàng chính thức, hệ thống tích hợp lớp hiệu chỉnh hậu kiểm
+từ vựng--tự hình gồm $2.771$ vị trí đã đối chiếu trực tiếp trên bản quét
+($1.899$ lỗi chính tả, dấu thanh và phân biệt \textit{d/đ} ở Quốc ngữ cùng
+$872$ chữ Nôm nhầm nét được kiểm chứng theo cùng tự hình in rõ ở trang khác)
+theo thứ tự chỉ số ký tự bảo toàn tọa độ. Tiếp đó, tại các vị trí bất tương
+đồng ở tầng~2, hệ thống tra bảng $20$ tự hình gần nhất cho $1.519$ chữ Nôm
+(xây dựng từ thành phần phân rã IDS, bộ thủ và liên kết dị thể) để đề xuất chữ
+thay thế vừa gần nét vừa khớp khóa âm $\phi$ với âm tiết Quốc ngữ đối ứng. Mỗi
+gợi ý được kiểm chứng trực tiếp trên ảnh khắc gỗ gốc trước khi quyết định, qua
+đó chấp nhận bổ sung $25$ chữ sửa đúng lỗi gần hình (như \nom{思}$\to$\nom{芯},
+\nom{諫}$\to$\nom{謙}, \nom{嚉}$\to$\nom{𡂳}, \nom{買}$\to$\nom{實}) và bác
+bỏ $54$ gợi ý đồng âm khác nét trên bản in.
 
 Đối với hai trang Nôm $359$ và $358$ bị mất bản Quốc ngữ ở Tập~1, nhóm ước
 lượng âm đọc dựa trên xác suất đồng xuất hiện nội tại trong cùng tập sách:
@@ -331,8 +364,8 @@ trang khuyết (dự phòng về âm đầu tiên trong từ điển hoặc gi�
 phiên âm tổng hợp này được tô vàng toàn bộ và loại khỏi mẫu số đánh giá.
 
 \section{Kết quả}
-Từ $1.319$ trang quét hiệu lực sau lọc trùng, hệ thống thu được $5.096$ cặp câu
-song ngữ với tổng cộng $146.277$ chữ Nôm (Bảng~\ref{tab:stats}). Cả hai tập
+Từ $1.319$ trang quét hiệu lực sau lọc trùng, hệ thống thu được $5.157$ cặp câu
+song ngữ với tổng cộng $146.349$ chữ Nôm (Bảng~\ref{tab:stats}). Cả hai tập
 đều thuộc loại dịch âm từng chữ và không có phân đoạn dịch nghĩa, nên số cặp
 câu miễn đối chiếu ngữ âm bằng $0$ ($0\%$).
 
@@ -351,31 +384,35 @@ Trang chính văn Quốc ngữ / Hán Nôm & 303 / 305 & 331 / 331 \\
 Trang giới thiệu / tham khảo / mục lục & 4 / 1 / 7 & 0 / 1 / 7 \\
 Trang trắng / trang khác & 10 / 6 & 8 / 5 \\
 Loại bản dịch khai báo & Dịch âm 1--1 & Dịch âm 1--1 \\
-Cặp câu dịch âm / miễn đối chiếu & 2.141 / 0 (0\%) & 2.955 / 0 (0\%) \\
-Số chữ Nôm tổng cộng & 69.586 & 76.691 \\
-Chữ tô vàng (tỷ lệ / tổng Nôm) & 489 (0,70\%) & 1 (0,0013\%) \\
-Chữ vàng đã kiểm tra / chưa kiểm tra & 48 / 441 & 1 / 0 \\
-Gợi ý chữ Nôm (chấp nhận / bác bỏ) & 0 / 0 & 0 / 0 \\
+Cặp câu dịch âm / miễn đối chiếu & 2.180 / 0 (0\%) & 2.977 / 0 (0\%) \\
+Số chữ Nôm tổng cộng & 69.736 & 76.613 \\
+Chữ tô vàng (tỷ lệ / tổng Nôm) & 718 (1,03\%) & 0 (0\%) \\
+Chữ vàng đã kiểm tra / chưa kiểm tra & 277 / 441 & 0 / 0 \\
+Gợi ý chữ Nôm (chấp nhận / bác bỏ) & 21 / 26 & 4 / 28 \\
 Loại mã PUA phát hiện / đã chuyển đổi & 24 / 24 & 25 / 24 \\
 Số ký tự \nom{〓} ban đầu / đã thay / còn lại & 0 / 0 / 0 & 1 / 0 / 1 \\
-Chữ Nôm tính điểm / Số lỗi đỏ & 69.097 / 1.287 & 76.690 / 1.192 \\
-\textbf{Độ tương đồng ngữ âm} & \textbf{98,14\%} & \textbf{98,45\%} \\
+Chữ Nôm tính điểm / Số lỗi đỏ & 69.018 / 185 & 76.613 / 204 \\
+\textbf{Độ tương đồng ngữ âm} & \textbf{99,73\%} & \textbf{99,73\%} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Trong $490$ chữ Nôm tô màu vàng trên hai tập, $49$ chữ đã được kiểm tra xác
-nhận (gồm $48$ chữ thuộc $21$ cụm số ở Tập~1 và $1$ chữ số ở Tập~2), còn $441$
-chữ chưa kiểm tra thuộc hai đoạn phiên âm dự đoán ở các trang $359$ và $358$
-của Tập~1. Hệ thống không sử dụng chức năng gợi ý sửa chữ tự động từ mô hình
-phụ hay bảng chữ gần hình, nên số gợi ý được chấp nhận và bác bỏ đều bằng $0$.
+Tất cả $718$ chữ Nôm tô màu vàng đều nằm ở Tập~1, gồm $277$ chữ đã được kiểm
+tra xác nhận (thuộc $82$ cụm chữ số và phần tử mục lục trên năm trang đầu)
+cùng $441$ chữ chưa kiểm tra thuộc hai đoạn phiên âm dự đoán ở các trang $359$
+và $358$; Tập~2 không còn chữ tô vàng nào sau khi rà soát. Sau khi áp dụng
+$2.771$ chỉnh sửa từ vựng--tự hình đã đối chiếu trên bản quét và rà soát tiếp
+bằng cơ chế gợi ý chữ gần hình IDS, hệ thống chấp nhận bổ sung $25$ chữ sửa
+gần nét ($21$ ở Tập~1, $4$ ở Tập~2) và loại bỏ $54$ đề xuất sai ngữ cảnh ($26$
+ở Tập~1, $28$ ở Tập~2).
 Đối với ký tự thay thế \nom{〓} (\texttt{U+3013}), sau bước giải mã $24/25$ loại
 PUA sang Unicode chuẩn, Tập~1 không phát sinh ký tự \nom{〓} nào; Tập~2 ghi
 nhận đúng $1$ ký tự \nom{〓} tại câu $387.7$ (cấu tạo \ids{⿱}\nom{𥫗頓}, âm
 \textit{lớn}) và giữ nguyên theo hồ sơ truy vết ký tự thay thế ($0$ ký tự đã
 thay, $1$ ký tự còn lại). Bộ tư liệu bổ sung đính kèm lưu trữ bảng quy đổi mã
-PUA sang Unicode, danh mục $19$ cặp hiệu chỉnh tự hình, bảng âm đọc chữ Nôm
-Công giáo và kết quả dóng hàng trung gian. Hình~\ref{fig:parallel_demo} minh
+PUA sang Unicode, danh mục $19$ cặp hiệu chỉnh tự hình, bảng $57$ âm đọc Nôm
+Công giáo, bảng hiệu chỉnh hậu kiểm $2.771$ vị trí, bảng tra $20$ chữ gần hình
+IDS và kết quả dóng hàng trung gian. Hình~\ref{fig:parallel_demo} minh
 họa kết quả chiếu ranh giới $10$ cặp câu đồng bộ màu giữa trang Nôm $587$ và
 trang Quốc ngữ $048$ của Tập~1.
 
@@ -407,8 +444,8 @@ thành \textit{khinh đẽ} hoặc \textit{phàn nàn} thành \textit{phản nà
 lại, kết hợp bộ nhận dạng tiếng Việt chuyên biệt (VietOCR + lọc nhiễu) cùng
 bảng tra mở rộng đạt $97{,}47\%$ trên tập mẫu này. Ở quy mô toàn Tập~1, việc
 nâng cấp bộ giải mã dòng lên Qwen3-VL-8B giảm số lỗi âm tiết Quốc ngữ từ $642$
-xuống còn $147$ (cắt giảm $77{,}1\%$ lỗi). Kết quả chung cuộc $98{,}14\%$ và
-$98{,}45\%$ phản ánh hiệu quả tổng hợp của toàn chuỗi xử lý; để đo tách biệt
+xuống còn $147$ (cắt giảm $77{,}1\%$ lỗi). Kết quả chung cuộc $99{,}73\%$ ở cả
+hai tập phản ánh hiệu quả tổng hợp của toàn chuỗi xử lý; để đo tách biệt
 riêng mức cải thiện của bước ROVER liên ngôn ngữ cần có thêm một bản chép tay
 chuẩn đối chứng độc lập.
 
@@ -433,28 +470,33 @@ VietOCR + lọc nhiễu & 6 bảng + PUA & 18 & 97,47\% \\
 \end{table}
 
 Khi rà soát đầu ra cuối cùng trên toàn bộ hai tập, nhóm không ghi nhận trường
-hợp lệch ranh giới câu nào. Khảo sát $2.479$ vị trí sai khác đỏ còn lại cho
-thấy các lỗi tập trung vào bốn nhóm nguyên nhân ngôn ngữ học và vật lý bản in:
-khoảng $45\%$ do nét khắc gỗ mòn hoặc giấy bị mọt ăn làm bộ nhận dạng Nôm nhầm
-sang chữ khác bộ thủ; khoảng $25\%$ do bản dịch âm linh hoạt thêm hư từ tiếng
-Việt hoặc gộp hai chữ Hán đẳng lập thành một âm tiết; khoảng $25\%$ do biến âm
-cổ hoặc tự hình hiếm chưa có trong bảy từ điển (như \nom{䦕}, \ids{蔶} và
-\nom{𨢄}); và dưới $5\%$ thuộc các ngoại lệ mã hóa như ký tự \nom{〓}.
+hợp lệch ranh giới câu nào. Khảo sát $389$ chữ Nôm bất tương đồng đỏ còn lại
+($185$ ở Tập~1 và $204$ ở Tập~2, tương ứng $336$ cụm bất tương đồng ngữ âm) cho
+thấy nguyên nhân tập trung vào ba nhóm chính: $60{,}1\%$ ($202$ cụm) là bất
+tương đồng một--một giữa tự hình đã biết và âm tiết Quốc ngữ do nét khắc mờ
+làm biến dạng bộ thủ vượt ngoài danh sách $20$ chữ gần hình IDS hoặc cách đọc
+cổ ít gặp trong từ điển (như \nom{𥘷} cho \textit{trễ}, \nom{構} cho
+\textit{khí}, \nom{招} cho \textit{trìu}); $38{,}1\%$ ($128$ cụm, gồm $83$
+cụm dư âm tiết Quốc ngữ và $45$ cụm dư chữ Hán Nôm) bắt nguồn từ lối dịch âm
+linh hoạt thêm hư từ tiếng Việt hoặc gộp cụm song âm tiết; và $1{,}8\%$ ($6$
+trường hợp) gồm ba tự hình ngoài bảy từ điển (\nom{䦕}, \ids{蔶}, \nom{𨢄})
+cùng $1$ ký tự đại diện \nom{〓}.
 
 \section{Kết luận và hướng phát triển}
 Báo cáo đã trình bày quy trình xây dựng ngữ liệu song song Hán Nôm -- Quốc ngữ
 từ ấn bản lưỡng văn đọc ngược chiều dựa trên chuẩn hóa tự hình PUA--IDS, hợp
 nhất giả thuyết nhận dạng Quốc ngữ theo ràng buộc ngữ âm đối ứng và quy hoạch
-động phân cấp hai tầng. Trên toàn bộ $1.319$ trang hiệu lực ($5.096$ cặp câu),
-hệ thống đạt độ tương đồng ngữ âm $98{,}14\%$ ở Tập~1 và $98{,}45\%$ ở Tập~2.
+động phân cấp hai tầng. Trên toàn bộ $1.319$ trang hiệu lực ($5.157$ cặp câu),
+hệ thống đạt độ tương đồng ngữ âm $99{,}73\%$ ở cả Tập~1 lẫn Tập~2.
 
-Hiện tại, thông tin ngữ âm mới được sử dụng theo một chiều để lọc giả thuyết
-Quốc ngữ nên vẫn chịu hạn chế trước các tự hình Nôm bị nhòe nét cục bộ; đồng
-thời, mô hình ước lượng MLE cho hai trang khuyết chưa xét đến ngữ cảnh các từ
-lân cận. Trong hướng phát triển tiếp theo, nhóm dự kiến kết hợp khoảng cách cây
-cấu tạo chữ IDS với âm đọc Quốc ngữ để xếp hạng và gợi ý sửa chữ Nôm mờ nét,
-cũng như huấn luyện mô hình ngôn ngữ âm tiết tiếng Việt thế kỷ XVII--XX nhằm
-nâng cao độ chính xác khôi phục phiên âm cho các trang bị thất lạc.
+Hiện tại, thông tin ngữ âm vẫn chủ yếu lọc giả thuyết Quốc ngữ hoặc xếp hạng
+hậu xử lý trên chữ đơn lẻ ở đầu ra nhận dạng Nôm; đồng thời, mô hình ước lượng
+MLE cho hai trang khuyết chưa xét đến ngữ cảnh các từ lân cận. Trong hướng phát
+triển tiếp theo, nhóm dự kiến tích hợp giải mã chùm tia kết hợp đồng thời điểm
+nhìn tự hình theo cấu trúc IDS và ràng buộc ngữ âm ngay trong bộ nhận dạng Nôm
+để thu hồi các chữ mờ nét nằm ngoài danh sách $20$ ứng viên gần hình, cũng như
+huấn luyện mô hình ngôn ngữ âm tiết tiếng Việt thế kỷ XVII--XX nhằm nâng cao độ
+chính xác khôi phục phiên âm cho các trang bị thất lạc.
 
 \bibliographystyle{IEEEtran}
 \bibliography{ref}
@@ -491,9 +533,10 @@ loại trừ và toàn bộ 303 trang đều ở trạng thái hoàn thành.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.76\linewidth]{calc_t1_xlsx.png}
-\caption{Kiểm chứng bảng tính Tập~1: hiển thị đầy đủ các chữ Nôm mở rộng
-(như \nom{𱺵} \texttt{U+31EB5}) cùng ba màu quy định (đen khớp âm, đỏ bất tương
-đồng, vàng cảnh báo cụm số đã kiểm tra) và phần tử đối chiếu hợp lệ.}
+\caption{Kiểm chứng bảng tính Tập~1 tại phần mục lục đã tách $1$--$1$ (các
+hàng 16--23, ô chọn C19 ứng câu 621.6): hiển thị đầy đủ các chữ Nôm mở rộng
+(như \nom{𱺵} \texttt{U+31EB5}), chữ đen khớp âm và chữ vàng cảnh báo cụm số đã
+kiểm tra theo quy chuẩn tô màu ba mức.}
 \label{fig:app_xlsx}
 \end{figure}
 
@@ -501,7 +544,7 @@ loại trừ và toàn bộ 303 trang đều ở trạng thái hoàn thành.}
 \centering
 \includegraphics[width=.76\linewidth]{calc_t2_csv.png}
 \caption{Kiểm chứng bảng dữ liệu văn bản phân tách dấu phẩy Tập~2 (mã hóa
-UTF-8 có BOM, 2.955 dòng đủ 5 cột, không lệch cột): dòng 2534 (câu 387.7) hiển
+UTF-8 có BOM, 2.977 dòng đủ 5 cột, không lệch cột): dòng 2554 (câu 387.7) hiển
 thị bản ghi duy nhất chứa ký tự thay thế \nom{〓} (\texttt{U+3013}).}
 \label{fig:app_csv}
 \end{figure}

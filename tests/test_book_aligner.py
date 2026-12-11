@@ -17,6 +17,16 @@ class BookAlignerTests(unittest.TestCase):
     def setUp(self):
         self.aligner = BookAligner(DictionaryStub())
 
+    def test_headings_are_separate_sentences(self):
+        lines = ['SÁCH DẠY', 'ĐẤNG LÀM NGƯỜI SỬA MÌNH', 'ĐIỀU THỨ NHẤT',
+                 'Nhân vì ý nào người ta phải tin đạo Thánh', 'Đức Chúa Trời.', 'Ta phải tin.']
+        self.assertEqual(self.aligner._split_vi_lines(lines), [
+            'SÁCH DẠY ĐẤNG LÀM NGƯỜI SỬA MÌNH', 'ĐIỀU THỨ NHẤT',
+            'Nhân vì ý nào người ta phải tin đạo Thánh Đức Chúa Trời.', 'Ta phải tin.'])
+        # tiêu đề giữa trang cắt câu trước nó dù chưa có dấu chấm
+        self.assertEqual(self.aligner._split_vi_lines(['linh hồn', 'ĐIỀU THỨ HAI', 'Dạy kẻ tin.']),
+                         ['linh hồn', 'ĐIỀU THỨ HAI', 'Dạy kẻ tin.'])
+
     def test_projection_preserves_unmatched_characters(self):
         for text in ['甲天地', '天甲地', '天地甲', '甲天地乙']:
             with self.subTest(text=text):
@@ -90,6 +100,46 @@ class BookAlignerTests(unittest.TestCase):
         )
         self.assertEqual(rows[0]['ch_txt'], '天地')
         self.assertEqual(rows[0]['img_id'], 'Book.004.jpg')
+
+    def test_toc_entries_align_1_to_1_without_spilling_into_body(self):
+        ch_toc = [
+            {'transcription': '八'}, {'transcription': '天地'}, {'transcription': '九十一'},
+            {'transcription': '九'}, {'transcription': '天地'}, {'transcription': '一百二'},
+            {'transcription': '十'}, {'transcription': '天地'}, {'transcription': '一百卄四'},
+        ]
+        vi_toc = [
+            {'transcription': '8 - Thiên địa .v.v...'}, {'transcription': '91'},
+            {'transcription': '9 - Thiên địa .v.v...'}, {'transcription': '102'},
+            {'transcription': '10 - Thiên địa .v.v...'}, {'transcription': '124'},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'ch').mkdir()
+            (root / 'vi').mkdir()
+            (root / 'ch' / 'Label.txt').write_text(
+                f"ch/Book.002.jpg\t{json.dumps(ch_toc, ensure_ascii=False)}\n"
+                f"ch/Book.001.jpg\t{json.dumps([{'transcription': '天地'}], ensure_ascii=False)}\n",
+                encoding='utf-8',
+            )
+            (root / 'vi' / 'Label.txt').write_text(
+                f"vi/Book.001.jpg\t{json.dumps(vi_toc, ensure_ascii=False)}\n"
+                f"vi/Book.002.jpg\t{json.dumps([{'transcription': 'Thiên địa.'}], ensure_ascii=False)}\n",
+                encoding='utf-8',
+            )
+            (root / 'Book_image_map.json').write_text(json.dumps({
+                'pairs': [
+                    {'ch': ['Book.002.jpg'], 'vi': ['Book.001.jpg']},
+                    {'ch': ['Book.001.jpg'], 'vi': ['Book.002.jpg']},
+                ]
+            }), encoding='utf-8')
+            projected = self.aligner.project_book_pairs(str(root), 'Book')
+            pairs = [(p['ch_txt'], p['vi_txt']) for p in projected['pairs']]
+            self.assertEqual(pairs, [
+                ('八天地九十一', '8 - Thiên địa .v.v... 91'),
+                ('九天地一百二', '9 - Thiên địa .v.v... 102'),
+                ('十天地一百卄四', '10 - Thiên địa .v.v... 124'),
+                ('天地', 'Thiên địa.'),
+            ])
 
 
 if __name__ == '__main__':

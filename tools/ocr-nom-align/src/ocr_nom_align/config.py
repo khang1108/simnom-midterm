@@ -65,10 +65,8 @@ class NomAlignConfig:
         False  # diagnostics: the DP may leave sentences unpaired; they never enter the CSV
     )
     fallback_max_dist: float = 0.5  # second OCR: edit distance / length above this skips the image
-    error_color: str = (
-        "FF0000"  # the Excel standard colours; D32F2F / D99A00 are accepted when reading
-    )
-    warn_color: str = "FFFF00"
+    error_color: str = "D32F2F"  # FF0000 / FFFF00 (Excel standard) are accepted when reading
+    warn_color: str = "D99A00"
     black_color: str = "000000"
 
     def __post_init__(self) -> None:

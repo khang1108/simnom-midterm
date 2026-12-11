@@ -70,8 +70,8 @@ The text of `ch_txt` and `vi_txt` equals `Label.txt` (whitespace ignored, `-` ig
 
 ## 4. `<book>.xlsx`
 
-Sheet `align` (the first sheet is read when none has that name), same columns. `ch_txt` and `vi_txt` are rich text: `FF0000` inside
-an `error` range, `FFFF00` inside a `warn` range, black elsewhere. The tool writes only these standard colours (Excel palette), so
+Sheet `align` (the first sheet is read when none has that name), same columns. `ch_txt` and `vi_txt` are rich text: `D32F2F` inside
+an `error` range, `D99A00` inside a `warn` range, black elsewhere. The tool writes only these colours, so
 `--error-color`, `--warn-color` and `--black-color` take only the accepted set below.
 
 | State | Accepted when reading |

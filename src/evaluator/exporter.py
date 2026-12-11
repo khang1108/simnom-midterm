@@ -321,7 +321,7 @@ class AlignmentExporter:
 
         intervals.sort(key=lambda x: x[0])
         font_black = InlineFont(color=Color(rgb="00000000"))
-        font_red = InlineFont(color=Color(rgb="00FF0000"))
+        font_red = InlineFont(color=Color(rgb="00D32F2F"))
         font_yellow = InlineFont(color=Color(rgb="00D99A00")) # Chuẩn màu vàng v2.4
 
         blocks = []
@@ -343,7 +343,7 @@ class AlignmentExporter:
         """
         Xuất file <Tên sách>.xlsx với định dạng 3 màu theo Quy định v2.4:
         - Đen (000000): Khớp nghĩa
-        - Đỏ (FF0000): Sai (error)
+        - Đỏ (D32F2F): Sai (error)
         - Vàng (D99A00): Cảnh báo / Tên riêng (warn)
         """
         wb = Workbook()

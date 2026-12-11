@@ -19,3 +19,4 @@ output/
 data/*
 !data/processed/
 data/processed/**/*.pdf
+.playwright-mcp/

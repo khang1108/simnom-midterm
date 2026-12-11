@@ -134,7 +134,7 @@ Commands: `run` (two `Label.txt` files, optional image map, `--mode` required; w
 
 
 `<book>.csv`: UTF-8 with BOM, `csv` module quoting, `text_diff` compact JSON (`ensure_ascii=False`) or the four letters `null`; no line breaks in cells.
-`<book>.xlsx`: sheet `align`, same columns; `ch_txt` and `vi_txt` are rich text, red `FF0000` for `error`, yellow `FFFF00` for `warn`, black elsewhere (`--error-color`, `--warn-color`, `--black-color` accept only the Excel standard pair and `D32F2F` / `D99A00`; reading compares the last six hex digits). The CSV is official when they disagree. Open: the Nom column has no Han-Nom font yet.
+`<book>.xlsx`: sheet `align`, same columns; `ch_txt` and `vi_txt` are rich text, red `D32F2F` for `error`, yellow `D99A00` for `warn`, black elsewhere (`--error-color`, `--warn-color`, `--black-color` accept only the Excel standard pair and `D32F2F` / `D99A00`; reading compares the last six hex digits). The CSV is official when they disagree. Open: the Nom column has no Han-Nom font yet.
 `<book>_align_report.json`: counts, kinds, similarity, null and yellow rates, orphans, unknown characters, notes, reading sources, online lookup, `mode`, `meaning_rows`, suggestion and review counters, `fallback_skipped_images`, `similar_parse_errors`, `short_sentences`, `low_match_rows`, `label_lint`, `hyphen_review`, `hyphen_inconsistent`, `yellow_by_reason`, config. `<book>_align_detail.jsonl`: per row `img_id, sentence_id, kind, vi_img, phonetic`. Field formats: [`SCHEMA.md`](SCHEMA.md).
 
 ## 9. Checks (`check`)

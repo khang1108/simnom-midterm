@@ -61,7 +61,7 @@ def states(text: str, side: str, diff: list[dict] | None) -> list[int]:
     return st
 
 
-def _rich(text: str, st: list[int], cfg: NomAlignConfig):
+def _rich(text: str, st: list[int], cfg: NomAlignConfig, font_name: str | None = None):
     if not any(st):
         return text
     color = {RED: cfg.error_color, YELLOW: cfg.warn_color}
@@ -71,7 +71,13 @@ def _rich(text: str, st: list[int], cfg: NomAlignConfig):
         while e < len(text) and st[e] == st[k]:
             e += 1
         seg = text[k:e]
-        parts.append(seg if st[k] == BLACK else TextBlock(InlineFont(color=color[st[k]]), seg))
+        if st[k] == BLACK:
+            parts.append(TextBlock(InlineFont(rFont=font_name), seg) if font_name else seg)
+        else:
+            kw = {"color": color[st[k]]}
+            if font_name:
+                kw["rFont"] = font_name
+            parts.append(TextBlock(InlineFont(**kw), seg))
         k = e
     return CellRichText(*parts)
 
@@ -88,7 +94,8 @@ def _write(rows: Iterable, path: str | Path, cfg: NomAlignConfig) -> Path:
         ws.append(cells)
         n = ws.max_row
         diff = r.text_diff
-        ws.cell(n, 3).value = _rich(cells[2], states(cells[2], "nom", diff), cfg)
+        ws.cell(n, 3).value = _rich(cells[2], states(cells[2], "nom", diff), cfg, font_name="Nom Na Tong")
+        ws.cell(n, 3).font = Font(name="Nom Na Tong")
         ws.cell(n, 4).value = _rich(cells[3], states(cells[3], "vi", diff), cfg)
     for col, w in zip("ABCDE", (24, 24, 40, 50, 50), strict=True):
         ws.column_dimensions[col].width = w

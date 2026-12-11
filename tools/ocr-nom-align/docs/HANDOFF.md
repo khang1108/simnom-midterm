@@ -74,7 +74,7 @@ Bring the SN-QN fallback ideas (second OCR, similar-character table) into this t
 - A suggestion (`suggest`, `suggest_by` `fallback` or `similar`) is a working state: `apply` accepts it (into `Label.txt`, CSV, `Label_char.txt`, XLSX), `apply --reject-rest` makes it a red `error`, `check-diff --final` fails on a pending one. The DP is not changed by a suggestion.
 - The text in CSV and XLSX must equal `Label.txt` (SYNC), per side. The only exception is a row of a lost page (image in `missing/ch` or `missing/vi`), whose side is one whole `warn`.
 - `Label_char.txt`: one character per box, boxes sorted; `check-diff` verifies it (`LABELCHAR`, `SYNC_CHAR`) and `apply` refuses on a violation.
-- Colours: Excel standard `FF0000`, `FFFF00`, `000000` written; `D32F2F` and `D99A00` also accepted when reading (last six hex digits).
+- Colours: `D32F2F`, `D99A00`, `000000` written; Excel standard `FF0000` and `FFFF00` also accepted when reading (last six hex digits).
 - No row has an empty side. `--keep-orphans` is gone; `--allow-skip` is diagnosis only (`<book>_align_orphans.jsonl`).
 - Short sentences are listed and kept (`merge: keep`); merging is manual (`--merges`) or opt-in (`--merge-short`). Line-end hyphens: `--hyphen word` with a review file and `--hyphen-keep`; no built-in word list.
 - `ocr-validate` is the source of truth for submission rules; `validate.py` here stays for use while aligning.

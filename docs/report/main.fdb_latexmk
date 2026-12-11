@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex main"] 1795950817.08236 "main.aux" "main.bbl" "main" 1795950821.84787 0
-  "./ref.bib" 1795663654.81763 2064 d1240dc894e413f14158ae7bf6505392 ""
+["bibtex main"] 1796987932.77025 "main.aux" "main.bbl" "main" 1796987974.52119 0
+  "./ref.bib" 1796043064.36369 2064 d1240dc894e413f14158ae7bf6505392 ""
   "/usr/share/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1775415801 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "main.aux" 1795950818.49454 8236 4f40781db37cecd8fd8be2340a7af5e3 "xelatex"
+  "main.aux" 1796987971.53023 8367 2525a354d8167ecec2d540e791b9976a "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1795950818.77172 "main.xdv" "main.pdf" "main" 1795950821.85129 0
-  "main.xdv" 1795950818.49566 221320 8ff655d549f370fa69dc2d3df12c2d5e "xelatex"
+["xdvipdfmx"] 1796987971.80153 "main.xdv" "main.pdf" "main" 1796987974.52416 0
+  "main.xdv" 1796987971.5309 248544 2ad3a67a1808d7ec46a74941ca198c99 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1795950817.20376 "main.tex" "main.xdv" "main" 1795950821.84803 0
+["xelatex"] 1796987970.34429 "main.tex" "main.xdv" "main" 1796987974.52139 0
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1775415801 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1775415801 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/share/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1775415801 1004 54797486969f23fa377b128694d548df ""
@@ -169,19 +169,19 @@
   "/usr/share/texmf-dist/tex/latex/xcolor/xcolor.sty" 1775415801 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/web2c/xetex/xelatex.fmt" 1793280561 4951060 a7bad9fd3e5075295aa0e567f7b7f59c ""
-  "images/calc_t1_xlsx.png" 1795949739.25176 274351 f23214401d1ad14056d8e93e0ba7a9ec ""
-  "images/calc_t2_csv.png" 1795949754.65883 337266 0dcbec435c0dbdc055e547ddf2ddc6e6 ""
-  "images/ch_annotated.jpg" 1795663164.59667 663287 70344a2c70b105b60a0d5a2ee121fe65 ""
-  "images/khtn.png" 1795663164.59005 258629 5b1ca4d1e50ebb745d59a14c962a8fac ""
-  "images/ppocrlabel_t1_048.png" 1795949605.59019 449054 2dba6090487fd7e9046629dba087fa26 ""
-  "images/ppocrlabel_t1_587.png" 1795949593.21814 517255 872144dc01c12a79e82a4f656daa361c ""
-  "images/t2_294_reading_excerpt.png" 1795945066.96568 56679 90e5b90d619ee95209eb49a434462d07 ""
-  "images/t2_387_unencoded_glyph.png" 1795945066.93368 7941 a105ad09df4e3aa627b3e7aabf07889b ""
-  "images/vi_annotated.jpg" 1795663164.59967 696738 94aef15845abc3e84540fcd93f890db3 ""
-  "main.aux" 1795950818.49454 8236 4f40781db37cecd8fd8be2340a7af5e3 "xelatex"
-  "main.bbl" 1795950817.19516 2509 a418b838d473a9b66c34d5d36a9f8563 "bibtex main"
-  "main.out" 1795950818.49454 2922 9867ef0b5473190ca4bfbef184d56ca9 "xelatex"
-  "main.tex" 1795950791.84802 30383 5bcc3493c885bd26c6b9e0ec25731678 ""
+  "images/calc_t1_xlsx.png" 1796987875.7819 272467 419ac5a642c3d37b51453c8486e2d0a9 ""
+  "images/calc_t2_csv.png" 1796987877.20992 343741 8d7176d8176ef3a0ce33c0c5572febd2 ""
+  "images/ch_annotated.jpg" 1796987900.45372 342046 c1b6348b05510a7f6aa92821a96fee81 ""
+  "images/khtn.png" 1796043064.33985 258629 5b1ca4d1e50ebb745d59a14c962a8fac ""
+  "images/ppocrlabel_t1_048.png" 1796987879.95695 452525 2fdda2789c69f95575d916524ca2f3c5 ""
+  "images/ppocrlabel_t1_587.png" 1796987878.75393 514942 befb5ada26ce625fae4d5db9c09af75b ""
+  "images/t2_294_reading_excerpt.png" 1796987894.98811 58064 9ccdec0bd3e2e1822b52a625233ac06d ""
+  "images/t2_387_unencoded_glyph.png" 1796987894.94311 7255 98d8ad33e536b581b895328735fc17e2 ""
+  "images/vi_annotated.jpg" 1796987900.45451 363160 2fa4bc69a3a69d0d012f89a243c19000 ""
+  "main.aux" 1796987971.53023 8367 2525a354d8167ecec2d540e791b9976a "xelatex"
+  "main.bbl" 1796987932.86851 2509 a418b838d473a9b66c34d5d36a9f8563 "bibtex main"
+  "main.out" 1796987971.53023 3052 dcccf90a5716a6abefd785bfa8b308fe "xelatex"
+  "main.tex" 1796987962.20294 34109 a7f3d8774da9b3b07e5c5b589e57c6f6 ""
   (generated)
   "main.aux"
   "main.log"
